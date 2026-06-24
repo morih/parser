@@ -15,14 +15,14 @@ r.make_table = function(t)
 	end
 	local r = ""
 	if t.title then
-		r = r .. "<p><h1>"..tostring(t.title) .. "</h1></p>"
+		r = r .. "<p><h1 style=\"font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px;\">"..tostring(t.title) .. "</h1></p>"
 	end
-	r = r .. '<p><table border="0" ' .. (tw and "width = "..tw or "").. '>'
-	r = r .. '<tr id="head">'
+	r = r .. '<p style="margin: 2px 0;"><table border="0" style="border-collapse: collapse; font-family: \'Segoe UI\', Arial, sans-serif; ' .. (tw and "width: "..tw.."px" or "width: 100%") .. ';">'
+	r = r .. '<tr id="head" style="background-color: #555555; color: #ffffff;">'
 	local colCount = nil
 	if t.header then
 		for i,v in ipairs(t.header) do
-			r = r .. '<td><font size="5"><b>' .. tostring(v) .. "</b></font></td>"
+			r = r .. '<td style="padding: 2px 3px; border: 1px solid #444; font-weight: bold; font-size: 12px; background-color: #555555; color: #ffffff;"><b>' .. tostring(v) .. "</b></td>"
 		end
 		colCount = #t.header
 	end
@@ -30,6 +30,7 @@ r.make_table = function(t)
 	r = r .. "</tr>"
 	for i,v in ipairs(t) do
 		local trColor = (i&1)==1 and "odd" or "even"
+		local bgColor = (i&1)==1 and "#e8e8e8" or "#d8d8d8"
 		local trRowCount = 1
 		local trRow = 1
 		for j=1, colCount do
@@ -38,11 +39,13 @@ r.make_table = function(t)
 			end
 		end
 		while trRow <= trRowCount do
-			r = r .. '<tr id="' .. trColor .. '">'
+			r = r .. '<tr id="' .. trColor .. '" style="background-color: ' .. bgColor .. '; color: #000000;">'
 			for j=1, colCount do
 				local w = ""
 				if t.width and t.width[j] then
-					w = " width=" .. t.width[j]
+					w = ' style="width: ' .. t.width[j] .. "px; padding: 2px 3px; border: 1px solid #888; font-size: 11px; background-color: ' .. bgColor .. '; color: #000000;\""
+				else
+					w = ' style="padding: 2px 3px; border: 1px solid #888; font-size: 11px; background-color: ' .. bgColor .. '; color: #000000;"'
 				end
 				local rowSpan = ""
 				local cell = tostring(v[j])
@@ -50,14 +53,14 @@ r.make_table = function(t)
 					if trRowCount > 1 then
 						if trRow == 1 then
 							rowSpan = ' rowspan= "'..trRowCount..'" '
-							r = r .. '<td'..w..rowSpan..'><font size="5">' .. cell .. "</font></td>"
+							r = r .. '<td'..w..rowSpan..'>' .. cell .. "</td>"
 						end
 					else
-						r = r .. '<td'..w..rowSpan..'><font size="5">' .. cell .. "</font></td>"
+						r = r .. '<td'..w..rowSpan..'>' .. cell .. "</td>"
 					end
 				else
 					cell = tostring(v[j][trRow])
-					r = r .. '<td'..w..rowSpan..'><font size="5">' .. cell .. "</font></td>"
+					r = r .. '<td'..w..rowSpan..'>' .. cell .. "</td>"
 				end
 			end
 			r = r .. "</tr>"
@@ -96,7 +99,7 @@ local function bfvalue(v, bits, mask, noMask)
 end
 
 local function fix(v)
-	return "<font size=4><code>" .. v .. "</code></font>"
+	return '<code style="font-size: 11px; font-family: \'Consolas\', \'Courier New\', monospace; background-color: #f5f5f5; padding: 0px 1px; border-radius: 2px;">' .. v .. "</code>"
 end
 
 r.expand_bit_field = function(value, bf, noMask)

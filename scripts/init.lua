@@ -2,6 +2,7 @@
 -- encoding: utf-8
 require("file_base")
 require("file_pcap")
+require("file_alex_pcapng_fixed")
 require("file_iti1480a")
 
 require("usb_class_hid")
